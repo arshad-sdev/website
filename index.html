@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickKit – Free Online Tools for Everyone</title>
+<meta name="description" content="Free, fast online text, image, calculator, developer and productivity tools. No account needed.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6ff;--card:#fff;--ink:#181643;--mute:#5d5b83;--line:#dedcf5;--a:#4b3ff0;--b:#8b3ce8}
+.dark{--bg:#090a1b;--card:#14152e;--ink:#f1f0ff;--mute:#b3b0da;--line:#322e66;--a:#8d86ff;--b:#bd85ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+a{color:var(--a);text-decoration:none}.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:var(--b)}
+.card a{display:block;padding:16px;color:var(--mute)}.card h3{color:var(--ink);margin:0 30px 6px 0}.card button{position:absolute;top:8px;right:8px;background:none;color:var(--b);border:0;font-size:1.3rem;padding:4px}
+input,textarea,select{width:100%;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}textarea{min-height:150px}
+label{display:block;margin:10px 0;font-weight:600}input[type=checkbox]{width:auto}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--a);color:#fff}.dark button:where(:not(.alt,[data-fav],.find,.ico,.bar button)){color:#100e2b}
+.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:760px}
+.big{font:800 clamp(2rem,9vw,4rem) 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+img,canvas{max-width:100%}li{margin:6px 0}
+#toast{position:fixed;bottom:18px;left:50%;translate:-50%;background:#181643;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:9}#toast.bad{background:#b4234a}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0;color:var(--mute)}footer a{margin-right:14px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;gap:12px;padding:12px clamp(14px,3vw,40px);min-height:70px}
+.logo{display:flex;align-items:center;font-size:1.4rem;font-weight:800;color:var(--ink);margin-right:20px}.logo i{display:grid;place-items:center;width:40px;height:40px;margin-right:11px;border-radius:11px;background:#3b82f6;color:#fff}.logo b,.grad{background:linear-gradient(90deg,#4f9bff,#a875ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:4px;align-items:center}.links>a,summary{display:block;padding:8px 15px;border-radius:99px;color:var(--mute);cursor:pointer;list-style:none}.links>a.on{background:var(--line);color:var(--ink)}
+#cats{position:relative}#cats div{position:absolute;top:110%;left:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:170px}#cats div button{display:block;width:100%;text-align:left}
+nav .find{display:flex;align-items:center;gap:10px;margin-left:auto;width:245px;background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:99px;font-weight:400}kbd{margin-left:auto;font-size:.75rem;border:1px solid var(--line);border-radius:5px;padding:0 6px}
+nav .ico{display:grid;place-items:center;background:none;color:var(--ink);padding:8px;border:0}
+.hero{margin-inline:calc(50% - 50vw);padding:clamp(48px,14vh,105px) 18px 70px;text-align:center;background:linear-gradient(transparent 70%,var(--bg)),radial-gradient(ellipse 40% 70% at 25% 15%,#3b82f63d,transparent),radial-gradient(ellipse 35% 65% at 78% 55%,#8b5cf63d,transparent),linear-gradient(#8884d80d 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#8884d80d 1px,transparent 1px) 0 0/48px 48px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 18px}.badge svg{color:var(--b)}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.7rem);letter-spacing:-.025em;max-width:950px;margin:34px auto 26px}.hero p{font-size:1.35rem;color:var(--mute);max-width:720px;margin:0 auto 36px}
+.bar{display:flex;align-items:center;gap:10px;max-width:740px;margin:auto;padding:9px 9px 9px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;color:var(--mute)}.bar input{border:0;background:none;min-width:0;font-size:1.1rem}.bar button{white-space:nowrap;padding:13px 22px;border-radius:13px;background:linear-gradient(90deg,#4f9bff,#a875ff)}.dark .bar button{color:#fff}
+@media(max-width:900px){nav{flex-wrap:wrap}.links{order:3;width:100%;flex-wrap:wrap}nav .find{width:auto}.find kbd{display:none}}
+@media(max-width:520px){nav .find{font-size:0;gap:0}.logo{margin-right:0}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+<a class="logo" href="#/"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M19 3v4M17 5h4"/></svg></i>Quick<b>Kit</b></a>
+<div class="links"><a href="#/" data-nav="">Home</a><a href="#/all" data-nav="all">All Tools</a><details id="cats"><summary>Categories ▾</summary><div></div></details><a href="#/favorites" data-nav="favorites">Favorites</a></div>
+<button class="find" id="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Search tools…<kbd>Ctrl K</kbd></button>
+<a class="ico" href="#/favorites" aria-label="Favorites"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></a>
+<button class="ico" id="theme" aria-label="Light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+</nav></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap"><p>One Website. Hundreds of Possibilities.</p><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms</a></div></footer>
+<div id="toast" role="status"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),app=$('#app');
+const load=(k,d)=>{try{return JSON.parse(localStorage['qk_'+k])??d}catch{return d}},save=(k,v)=>{try{localStorage['qk_'+k]=JSON.stringify(v)}catch{toast('Could not save in this browser',1)}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+let tt,timers=[];
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'bad':'';t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2500)}
+const need=(c,m)=>{if(!c)throw Error(m)};
+const num=(v,m='Enter a valid number')=>{need(String(v).trim()!==''&&isFinite(v),m);return +v};
+const copy=s=>navigator.clipboard.writeText(s).then(()=>toast('Copied'),()=>toast('Copy failed',1));
+function dl(href,name){const a=document.createElement('a');a.href=href;a.download=name;a.click()}
+const dlText=(s,n)=>dl(URL.createObjectURL(new Blob([s])),n);
+const rnd=n=>{const a=new Uint32Array(1),max=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=max);return a[0]%n};
+const pick=a=>a[rnd(a.length)];
+const lib=(src,g)=>window[g]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(Error('Could not load library. Check your connection.'))};document.head.append(s)});
+
+const TOOLS=[];let CAT;
+const add=(name,desc,ui)=>TOOLS.push({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,desc,cat:CAT,ui});
+/* field spec: [label, type, default, options] */
+const field=([l,t='text',d='',o],i)=>`<label>${l}${t==='area'?`<textarea id="f${i}">${esc(d)}</textarea>`:t==='select'?`<select id="f${i}">${o.map(x=>`<option>${x}</option>`).join('')}</select>`:t==='check'?` <input id="f${i}" type="checkbox" ${d?'checked':''}>`:`<input id="f${i}" type="${t}" value="${esc(d)}" step="any">`}</label>`;
+/* generic tool: fields + one or more action buttons returning text */
+const form=(fields,actions)=>el=>{
+ el.innerHTML=fields.map(field).join('')+`<div class="row">${Object.keys(actions).map(a=>`<button data-a="${a}">${a}</button>`).join('')}<button class="alt" id="reset">Reset</button></div><label>Result<textarea id="out" readonly></textarea></label><div class="row"><button class="alt" id="cp">Copy</button><button class="alt" id="dn">Download</button></div>`;
+ const out=$('#out',el);
+ el.onclick=async e=>{const a=e.target.dataset.a;
+  if(a){const b=e.target;try{b.disabled=true;toast('Working…');out.value=await actions[a](...fields.map((f,i)=>{const x=$('#f'+i,el);return f[1]==='check'?x.checked:x.value}));toast('Done')}catch(x){out.value='';toast(x.message,1)}b.disabled=false}
+  if(e.target.id==='reset')form(fields,actions)(el);
+  if(e.target.id==='cp')out.value?copy(out.value):toast('Nothing to copy yet',1);
+  if(e.target.id==='dn')out.value?dlText(out.value,'quickkit.txt'):toast('Nothing to download yet',1)}
+};
+const text=(acts)=>form([['Your text','area']],Object.fromEntries(Object.entries(acts).map(([k,f])=>[k,s=>{need(s,'Enter some text first');return f(s)}])));
+const words=s=>(s.match(/[\p{L}\p{M}\p{N}'’-]+/gu)||[]).length;
+
+CAT='Text';
+add('Word Counter','Count words, sentences and reading time.',text({Count:s=>`Words: ${words(s)}\nSentences: ${s.split(/[.!?۔]+/).filter(x=>x.trim()).length}\nParagraphs: ${s.split(/\n+/).filter(x=>x.trim()).length}\nReading time: ${Math.ceil(words(s)/200)} min`}));
+add('Character Counter','Count characters with and without spaces.',text({Count:s=>`Characters: ${[...s].length}\nWithout spaces: ${[...s.replace(/\s/g,'')].length}\nLines: ${s.split('\n').length}`}));
+add('Case Converter','Switch between upper, lower, title and sentence case.',text({UPPERCASE:s=>s.toUpperCase(),lowercase:s=>s.toLowerCase(),'Title Case':s=>s.toLowerCase().replace(/(^|\s)\p{L}/gu,c=>c.toUpperCase()),'Sentence case':s=>s.toLowerCase().replace(/(^\s*|[.!?]\s+)\p{L}/gu,c=>c.toUpperCase())}));
+add('Remove Extra Spaces','Trim lines and collapse repeated spaces.',text({Clean:s=>s.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).join('\n').trim()}));
+add('Text Reverser','Reverse characters or word order.',text({'Reverse characters':s=>[...s].reverse().join(''),'Reverse words':s=>s.trim().split(/\s+/).reverse().join(' ')}));
+add('Duplicate Line Remover','Keep only the first copy of each line.',text({Remove:s=>[...new Set(s.split('\n'))].join('\n')}));
+add('Text to Slug Converter','Make a clean URL slug.',text({Convert:s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')}));
+
+CAT='Image';
+const image=mode=>el=>{
+ el.innerHTML=`<label>Choose an image<input type="file" id="file" accept="${mode==='jpg2png'?'image/jpeg':mode==='png2jpg'?'image/png':'image/*'}"></label>
+ ${mode==='compress'?'<label>Quality (10–100)<input id="q" type="number" min="10" max="100" value="70"></label><label>Format<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP (keeps transparency)</option></select></label>':''}
+ ${mode==='resize'?'<label>Width (px)<input id="w" type="number"></label><label>Height (px)<input id="h" type="number"></label><label><input id="lock" type="checkbox" checked> Keep proportions</label>':''}
+ ${mode==='crop'?'<p>Drag on the image to select the area.</p><canvas id="cv" style="touch-action:none;cursor:crosshair"></canvas>':''}
+ <div class="row"><button id="go">${mode==='base64'?'Convert':'Process'}</button><button class="alt" id="reset">Reset</button></div><div id="res" aria-live="polite"></div>`;
+ let img,file,sel;const res=$('#res',el),cv=$('#cv',el);
+ const draw=()=>{const c=cv.getContext('2d');c.drawImage(img,0,0);if(sel){c.strokeStyle='#8b3ce8';c.lineWidth=Math.max(2,img.width/200);c.strokeRect(...sel)}};
+ $('#file',el).onchange=e=>{file=e.target.files[0];img=null;sel=null;res.innerHTML='';if(!file)return;const i=new Image(),u=URL.createObjectURL(file);
+  i.onload=()=>{img=i;URL.revokeObjectURL(u);if(mode==='resize'){$('#w').value=i.width;$('#h').value=i.height}if(cv){cv.width=i.width;cv.height=i.height;draw()}toast('Image loaded')};i.onerror=()=>toast('That file is not a readable image',1);i.src=u};
+ if(mode==='resize'){$('#w',el).oninput=e=>img&&$('#lock').checked&&($('#h').value=Math.round(e.target.value*img.height/img.width));$('#h',el).oninput=e=>img&&$('#lock').checked&&($('#w').value=Math.round(e.target.value*img.width/img.height))}
+ if(cv){let s;const pt=e=>{const r=cv.getBoundingClientRect();return[Math.max(0,Math.min(cv.width,(e.clientX-r.left)*cv.width/r.width)),Math.max(0,Math.min(cv.height,(e.clientY-r.top)*cv.height/r.height))]};
+  cv.onpointerdown=e=>{if(img){s=pt(e);cv.setPointerCapture(e.pointerId)}};cv.onpointermove=e=>{if(s){const p=pt(e);sel=[Math.min(s[0],p[0]),Math.min(s[1],p[1]),Math.abs(p[0]-s[0]),Math.abs(p[1]-s[1])].map(Math.round);draw()}};cv.onpointerup=()=>s=null}
+ $('#reset',el).onclick=()=>image(mode)(el);
+ $('#go',el).onclick=()=>{try{need(img,'Choose an image first');
+  if(mode==='base64'){const r=new FileReader();r.onload=()=>{res.innerHTML='<textarea readonly></textarea><div class="row"><button>Copy</button></div>';$('textarea',res).value=r.result;$('button',res).onclick=()=>copy(r.result)};r.readAsDataURL(file);return}
+  let [x,y,w,h]=[0,0,img.width,img.height],W=w,H=h;
+  if(mode==='crop'){need(sel&&sel[2]&&sel[3],'Drag to select an area');[x,y,w,h]=sel;W=w;H=h}
+  if(mode==='resize'){W=num($('#w').value);H=num($('#h').value);need(W>=1&&H>=1&&W<=10000&&H<=10000,'Use sizes from 1 to 10000')}
+  const type=mode==='png2jpg'?'image/jpeg':mode==='compress'?$('#fmt').value:mode==='jpg2png'?'image/png':file.type==='image/jpeg'?'image/jpeg':'image/png';
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');if(type==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,W,H)}g.drawImage(img,x,y,w,h,0,0,W,H);
+  res.textContent='Processing…';
+  c.toBlob(b=>{if(!b){res.textContent='';return toast('Image is too large to process',1)}const u=URL.createObjectURL(b),n='quickkit.'+b.type.split('/')[1].replace('jpeg','jpg');
+   res.innerHTML=`<p>${(file.size/1024).toFixed(1)} KB → ${(b.size/1024).toFixed(1)} KB${b.size>file.size?' (larger than the original; try another setting)':''}</p><img src="${u}" alt="Result preview"><div class="row"><button>Download</button></div>`;$('button',res).onclick=()=>dl(u,n);toast('Done')},type,mode==='compress'?Math.min(100,Math.max(10,num($('#q').value)))/100:.92)
+ }catch(e){toast(e.message,1)}}
+};
+[['Image Compressor','Shrink image file size.','compress'],['Image Resizer','Set new pixel dimensions.','resize'],['JPG to PNG Converter','Turn JPG files into PNG.','jpg2png'],['PNG to JPG Converter','Turn PNG files into JPG.','png2jpg'],['Image Cropper','Drag to cut out part of an image.','crop'],['Image to Base64 Converter','Get a data URL for any image.','base64']].forEach(([n,d,m])=>add(n,d,image(m)));
+
+CAT='Calculator';
+const date=s=>{need(s,'Choose both dates');return new Date(s+'T00:00:00Z')};
+const today=new Date().toLocaleDateString('en-CA');
+const ymd=(a,b)=>{let m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();const shift=n=>{const y=a.getUTCFullYear(),mo=a.getUTCMonth()+n;return Date.UTC(y,mo,Math.min(a.getUTCDate(),new Date(Date.UTC(y,mo+1,0)).getUTCDate()))};if(shift(m)>b)m--;return `${Math.floor(m/12)} years, ${m%12} months, ${Math.round((b-shift(m))/864e5)} days`};
+add('Age Calculator','Your exact age on any date.',form([['Date of birth','date'],['Age on','date',today]],{Calculate:(a,b)=>{a=date(a);b=date(b);need(a<=b,'Birth date must come first');return ymd(a,b)}}));
+add('Percentage Calculator','Percent of a number, ratio and change.',form([['First number (X)','number'],['Second number (Y)','number']],{Calculate:(x,y)=>{x=num(x);y=num(y);return `${x}% of ${y} = ${+(x*y/100).toFixed(4)}\n`+(y?`${x} is ${+(x/y*100).toFixed(4)}% of ${y}\n`:'')+(x?`Change from X to Y: ${+((y-x)/Math.abs(x)*100).toFixed(4)}%`:'')}}));
+add('Discount Calculator','Sale price and savings.',form([['Original price','number'],['Discount %','number']],{Calculate:(p,d)=>{p=num(p);d=num(d);need(p>=0&&d>=0&&d<=100,'Discount must be 0–100 and price positive');return `You save: ${(p*d/100).toFixed(2)}\nFinal price: ${(p-p*d/100).toFixed(2)}`}}));
+add('BMI Calculator','Body mass index for adults.',form([['Weight (kg)','number'],['Height (cm)','number']],{Calculate:(w,h)=>{w=num(w);h=num(h)/100;need(w>0&&h>0,'Use positive values');const b=w/h/h;return `BMI: ${b.toFixed(1)} (${b<18.5?'Underweight':b<25?'Healthy range':b<30?'Overweight':'Obesity'})\nA screening guide for adults, not a diagnosis.`}}));
+add('GPA Calculator','Weighted GPA on a 4.0 scale.',form([['One course per line: grade points, credit hours','area','4.0, 3\n3.3, 4']],{Calculate:s=>{let p=0,c=0;s.trim().split('\n').forEach(l=>{const [g,h]=l.split(',');const G=num(g,'Each line needs: points, credits'),H=num(h??'','Each line needs: points, credits');need(G>=0&&G<=4&&H>0,'Points 0–4, credits above 0');p+=G*H;c+=H});return `GPA: ${(p/c).toFixed(2)} (${c} credits)`}}));
+add('Simple Calculator','Type a sum using + − * / and brackets.',form([['Expression','text','(12+8)*3']],{'=':s=>{need(/^[\d+\-*/(). ]+$/.test(s)&&!/\*\*|\/\/|\/\*/.test(s),'Use numbers, + - * / and brackets');let r;try{r=Function('return '+s.replace(/\b0+(?=\d)/g,''))()}catch{need(0,'Check the expression')}need(isFinite(r),'Cannot divide by zero');return String(+r.toPrecision(12))}}));
+add('Date Difference Calculator','Time between two dates.',form([['Start date','date'],['End date','date',today]],{Calculate:(a,b)=>{a=date(a);b=date(b);if(a>b)[a,b]=[b,a];return `${Math.round((b-a)/864e5)} days\n${ymd(a,b)}`}}));
+
+CAT='Developer';
+add('JSON Formatter and Validator','Validate, format or minify JSON.',text({Format:s=>JSON.stringify(JSON.parse(s),null,2),Minify:s=>JSON.stringify(JSON.parse(s))}));
+add('Base64 Encoder and Decoder','Encode or decode Unicode text.',text({Encode:s=>{let b='';new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)},Decode:s=>{try{return new TextDecoder().decode(Uint8Array.from(atob(s.trim()),c=>c.charCodeAt()))}catch{throw Error('Not valid Base64')}}}));
+add('URL Encoder and Decoder','Escape or unescape URL text.',text({Encode:encodeURIComponent,Decode:decodeURIComponent}));
+add('HTML Entity Encoder','Encode or decode HTML characters.',text({Encode:esc,Decode:s=>new DOMParser().parseFromString(s.replace(/</g,'&lt;'),'text/html').documentElement.textContent}));
+add('CSS Minifier','Remove comments and spare whitespace.',text({Minify:s=>s.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\/\*[\s\S]*?\*\/|\s+/g,(m,q)=>q||(m[0]==='/'?'':' ')).replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')| ?([{};,>]) ?/g,(m,q,p)=>q||p).trim()}));
+add('JavaScript Minifier','Compress code safely with Terser.',text({Minify:async s=>{await lib('https://cdn.jsdelivr.net/npm/terser@5.31.0/dist/bundle.min.js','Terser');return (await Terser.minify(s)).code}}));
+add('Color Picker','Pick a color and get HEX, RGB and HSL.',form([['Color','color','#4b3ff0']],{'Get codes':h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)),x=Math.max(r,g,b)/255,n=Math.min(r,g,b)/255,l=(x+n)/2,d=x-n;let H=0;if(d){const [R,G,B]=[r,g,b].map(v=>v/255);H=x===R?(G-B)/d%6:x===G?(B-R)/d+2:(R-G)/d+4}return `HEX: ${h}\nRGB: rgb(${r}, ${g}, ${b})\nHSL: hsl(${(Math.round(H*60)+360)%360}, ${Math.round(d?d/(1-Math.abs(2*l-1))*100:0)}%, ${Math.round(l*100)}%)`}}));
+const count=v=>{const n=num(v);need(Number.isInteger(n)&&n>0&&n<=1000,'Use a whole number from 1 to 1000');return n};
+const many=(n,f)=>Array.from({length:count(n)},f).join('\n');
+add('UUID Generator','Random version 4 UUIDs.',form([['How many','number','5']],{Generate:n=>many(n,()=>crypto.randomUUID())}));
+
+CAT='Productivity';
+const list=(key,planner)=>el=>{let items=load(key,[]);
+ el.innerHTML=`<div class="row">${planner?'<input type="time" id="time" aria-label="Time">':''}<input id="new" aria-label="Task" placeholder="Add a task"><button id="add">Add</button><button class="alt" id="clear">Clear all</button></div><ul></ul>`;
+ const show=()=>$('ul',el).innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${t.done?'checked':''}> ${t.done?'<s>':''}${esc((t.time?t.time+'  ':'')+t.text)}${t.done?'</s>':''} <button class="alt" data-d="${i}">Delete</button></label></li>`).join('')||'<li>Nothing here yet. Add your first task above.</li>';
+ const up=()=>{save(key,items);show()};
+ const push=()=>{const v=$('#new',el).value.trim(),time=planner?$('#time',el).value:'';if(!v||planner&&!time)return toast(planner?'Enter a time and a task':'Enter a task',1);items.push({text:v,time});if(planner)items.sort((a,b)=>a.time.localeCompare(b.time));$('#new',el).value='';up()};
+ $('#add',el).onclick=push;$('#new',el).onkeydown=e=>e.key==='Enter'&&push();
+ $('#clear',el).onclick=()=>{items=[];up()};
+ el.onclick=e=>{const {i,d}=e.target.dataset;if(i){items[i].done=e.target.checked;up()}if(d){e.preventDefault();items.splice(d,1);up()}};show()};
+const clock=mode=>el=>{
+ el.innerHTML=`${mode==='down'?'<label>Minutes<input id="min" type="number" value="5"></label>':''}<p id="phase">${mode==='pomo'?'Focus: 25 minutes, then a 5 minute break':''}</p><div class="big" id="t">00:00</div><div class="row"><button id="start">Start</button><button class="alt" id="pause">Pause</button><button class="alt" id="reset">Reset</button></div>`;
+ let acc=0,from=0,work=true,id;
+ const len=()=>mode==='down'?$('#min',el).value*60000:(work?25:5)*60000;
+ const gone=()=>acc+(from?Date.now()-from:0);
+ const show=()=>{let ms=mode==='up'?gone():Math.max(0,len()-gone()),s=mode==='up'?Math.floor(ms/1000):Math.ceil(ms/1000);$('#t',el).textContent=[s>=3600?Math.floor(s/3600):null,Math.floor(s/60)%60,s%60].filter(x=>x!==null).map(x=>String(x).padStart(2,0)).join(':')+(mode==='up'?'.'+Math.floor(ms%1000/100):'');
+  if(from&&mode!=='up'&&!ms){acc=0;from=0;toast('Time is up!');try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();o.stop(a.currentTime+.6)}catch{}if(mode==='pomo'){work=!work;$('#phase',el).textContent=work?'Focus time. Press Start.':'Break time. Press Start.';show()}}};
+ $('#start',el).onclick=()=>{if(mode==='down'&&!(len()>0))return toast('Enter minutes above 0',1);from=from||Date.now()};
+ $('#pause',el).onclick=()=>{acc=gone();from=0};
+ $('#reset',el).onclick=()=>{acc=from=0;work=true;show()};
+ if(mode==='down')$('#min',el).oninput=()=>{acc=from=0;show()};
+ id=setInterval(show,100);timers.push(id);show()};
+add('To-Do List','Tasks saved on this device.',list('todo'));
+add('Stopwatch','Time anything to a tenth of a second.',clock('up'));
+add('Countdown Timer','Count down with a beep at zero.',clock('down'));
+add('Pomodoro Timer','Alternate focus and break sessions.',clock('pomo'));
+add('Notes App','A notepad that saves as you type.',el=>{el.innerHTML='<label>Your note<textarea rows="14"></textarea></label><div class="row"><button>Download</button><button class="alt">Copy</button><button class="alt">Clear</button></div>';const t=$('textarea',el),[d,c,x]=el.querySelectorAll('button');t.value=load('note','');t.oninput=()=>save('note',t.value);d.onclick=()=>dlText(t.value,'note.txt');c.onclick=()=>copy(t.value);x.onclick=()=>{t.value='';save('note','')}});
+add('Daily Planner','Arrange your day by time.',list('plan',true));
+
+CAT='Generator';
+add('QR Code Generator','Turn a link or text into a QR code.',el=>{el.innerHTML='<label>Text or link<input id="s"></label><div class="row"><button id="go">Generate</button><button class="alt" id="dn">Download</button><button class="alt" id="cl">Clear</button></div><div id="qr" style="background:#fff;padding:16px;width:max-content;max-width:100%"></div>';const q=$('#qr',el);
+ $('#go',el).onclick=async()=>{try{const s=$('#s',el).value;need(s,'Enter text or a link');await lib('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode');q.innerHTML='';new QRCode(q,{text:s,width:240,height:240});toast('QR code ready')}catch(e){toast(e.message||'Text is too long',1)}};
+ $('#dn',el).onclick=()=>{const c=$('canvas',q);if(!c)return toast('Generate a code first',1);const p=document.createElement('canvas');p.width=p.height=280;const g=p.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,280,280);g.drawImage(c,20,20);dl(p.toDataURL(),'qr.png')};
+ $('#cl',el).onclick=()=>{q.innerHTML='';$('#s',el).value=''}});
+add('Random Password Generator','Strong passwords made on your device.',form([['Length (8–128)','number','16'],['Include symbols','check',true]],{Generate:(n,sym)=>{n=num(n);need(Number.isInteger(n)&&n>=8&&n<=128,'Length must be 8–128');const sets=['abcdefghijkmnopqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789'];if(sym)sets.push('!@#$%^&*-_=+?');const a=sets.map(pick);while(a.length<n)a.push(pick(sets.join('')));for(let i=n-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.join('')}}));
+add('Random Number Generator','Whole numbers within a range.',form([['Minimum','number','1'],['Maximum','number','100'],['How many','number','1']],{Generate:(a,b,n)=>{a=num(a);b=num(b);need(Number.isInteger(a)&&Number.isInteger(b)&&a<=b&&b-a<2**32,'Use whole numbers, minimum first');return many(n,()=>a+rnd(b-a+1))}}));
+add('Strong Username Generator','Memorable, hard-to-guess names.',form([['How many','number','8']],{Generate:n=>many(n,()=>pick('Swift Silent Cosmic Lucky Brave Clever Neon Frost Solar Mellow'.split(' '))+pick('Falcon Panda Comet River Tiger Pixel Otter Maple Wolf Orbit'.split(' '))+rnd(10000))}));
+add('Lorem Ipsum Generator','Placeholder paragraphs.',form([['Paragraphs','number','3']],{Generate:n=>{const w='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud'.split(' ');return many(n,()=>Array.from({length:4},()=>{const s=Array.from({length:8+rnd(8)},()=>pick(w)).join(' ');return s[0].toUpperCase()+s.slice(1)+'.'}).join(' ')+'\n')}}));
+add('Random Color Generator','Five fresh HEX colors.',el=>{el.innerHTML='<div class="row" id="sw"></div><button>Generate new colors</button>';const go=()=>$('#sw',el).innerHTML=Array.from({length:5},()=>{const c='#'+rnd(16777216).toString(16).padStart(6,0);return `<button class="alt" data-c="${c}" title="Copy ${c}"><span style="display:block;width:90px;height:90px;background:${c};border-radius:8px"></span>${c}</button>`}).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.c?copy(b.dataset.c):go()};go()});
+
+const CATS=[...new Set(TOOLS.map(t=>t.cat))];
+const cards=(a,empty='No tools match. Try a shorter word such as "image".')=>a.length?`<div class="grid">${a.map(t=>`<div class="card"><a href="#/tool/${t.id}"><h3>${t.name}</h3>${t.desc}</a><button data-fav="${t.id}" aria-label="Favorite ${t.name}" aria-pressed="${load('fav',[]).includes(t.id)}">${load('fav',[]).includes(t.id)?'★':'☆'}</button></div>`).join('')}</div>`:`<p class="panel">${empty}</p>`;
+const byIds=ids=>ids.map(i=>TOOLS.find(t=>t.id===i)).filter(Boolean);
+const PAGES={about:['About','QuickKit is a free collection of everyday tools. No account needed.'],contact:['Contact','Questions, bugs or tool ideas? Email <a href="mailto:hello@example.com">hello@example.com</a>.'],privacy:['Privacy Policy','Your text and files are processed in your browser and are not uploaded. Favorites, history, counts, notes and tasks stay in this browser’s local storage. Fonts and two libraries (QR code and minifier) load from public CDNs, which receive standard request data such as your IP address.'],terms:['Terms','QuickKit is provided free and as is, without warranty. Check important results yourself and use the tools lawfully.']};
+let cat='All',query='';
+function results(){const q=query.toLowerCase();$('#results').innerHTML=cards(TOOLS.filter(t=>(cat==='All'||t.cat===cat)&&q.split(/\s+/).every(w=>(t.name+' '+t.cat+' '+t.desc).toLowerCase().includes(w))))}
+function route(){
+ timers.forEach(clearInterval);timers=[];
+ const [,page='',id]=location.hash.split('/');let title='Free Online Tools for Everyone',desc='Free, fast online tools. No account needed.';
+ const t=page==='tool'&&TOOLS.find(t=>t.id===id);
+ if(t){title=t.name;desc=t.desc;const uses=load('uses',{});uses[t.id]=(uses[t.id]||0)+1;save('uses',uses);save('recent',[t.id,...load('recent',[]).filter(x=>x!==t.id)].slice(0,4));
+  app.innerHTML=`<p><a href="#/all">All tools</a> / ${t.cat}</p><h1>${t.name}</h1><p>${t.desc} Used ${uses[t.id]} time(s) on this device.</p><div class="panel"></div>`;t.ui($('.panel',app))}
+ else if(PAGES[page]){title=PAGES[page][0];app.innerHTML=`<h1>${title}</h1><div class="panel"><p>${PAGES[page][1]}</p></div>`}
+ else if(page==='favorites'){title='Favorites';app.innerHTML=`<h1>Favorites</h1>${cards(byIds(load('fav',[])),'No favorites yet. Tap ☆ on any tool to keep it here.')}`}
+ else if(page&&page!=='all'){title='Page not found';app.innerHTML='<h1>Page not found</h1><a href="#/">Go to the homepage</a>'}
+ else{const uses=load('uses',{}),start=['word-counter','image-compressor','qr-code-generator','json-formatter-and-validator'];
+  const popular=byIds([...new Set([...Object.keys(uses).sort((a,b)=>uses[b]-uses[a]),...start])].slice(0,4)),recent=byIds(load('recent',[]));
+  app.innerHTML=(page?'<h1>All tools</h1><input id="search" type="search" aria-label="Search tools" placeholder="Search tools by name or category">':`<section class="hero"><span class="badge"><svg viewBox="0 0 24 24"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.500 18.500h5"/></svg>${TOOLS.length} free tools · No sign-up · Private by design</span><h1>Everything You Need, <span class="grad">All in One Place.</span></h1><p>Free, fast, and easy-to-use online tools to make your everyday tasks simpler.</p><form class="bar" id="bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" aria-label="Search tools" placeholder="Search tools… try “resize image” or “uuid”"><button>Search →</button></form></section><h2>Popular tools</h2>${cards(popular)}${recent.length?'<h2>Recently used</h2>'+cards(recent):''}<h2>Recently added</h2>${cards(TOOLS.slice(-4))}`)+`<h2>Categories</h2><div class="row">${['All',...CATS].map(c=>`<button class="${c===cat?'':'alt'}" data-cat="${c}">${c}</button>`).join('')}</div><div id="results"></div>`;
+  $('#search').value=query;$('#search').oninput=e=>{query=e.target.value;results();};results();if($('#bar'))$('#bar').onsubmit=e=>{e.preventDefault();location.hash='#/all'}}
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===page));$('#cats').open=false;
+ document.title=title+' | QuickKit';$('meta[name=description]').content=desc;
+}
+app.addEventListener('click',e=>{const {fav,cat:c}=e.target.dataset;
+ if(fav){let f=load('fav',[]);const on=!f.includes(fav);save('fav',on?[...f,fav]:f.filter(x=>x!==fav));if(location.hash==='#/favorites')return route();app.querySelectorAll(`[data-fav="${fav}"]`).forEach(b=>{b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)});toast(on?'Added to favorites':'Removed from favorites')}
+ if(c){cat=c;app.querySelectorAll('[data-cat]').forEach(b=>b.className=b.dataset.cat===c?'':'alt');results()}});
+$('#cats div').innerHTML=['All',...CATS].map(c=>`<button class="alt" data-go="${c}">${c}</button>`).join('');
+$('#cats div').onclick=e=>{const c=e.target.dataset.go;if(!c)return;cat=c;query='';$('#cats').open=false;location.hash==='#/all'?route():location.hash='#/all'};
+const find=()=>{if(!$('#search'))location.hash='#/all';setTimeout(()=>$('#search')?.focus(),50)};
+$('#find').onclick=find;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}});
+$('#theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');save('dark',d)};
+document.documentElement.classList.toggle('dark',load('dark',true));
+onhashchange=()=>{route();scrollTo(0,0)};route();
+</script>
+</body>
+</html>
